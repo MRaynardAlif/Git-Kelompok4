@@ -1,0 +1,102 @@
+erDiagram
+
+
+  USAHA ||--o{ PEMASOK : "R1 - Aturan 4 (1:N)"
+  USAHA ||--o{ BAHAN_BAKU : "R2 - Aturan 4 (1:N)"
+  PEMASOK ||--o{ BAHAN_BAKU : "R3 - Aturan 4 (1:N, FK komposit id_pemasok+id_usaha)"
+  KRITERIA_SJH ||--o{ PERTANYAAN_SJH : "R4 - Aturan 4 (1:N, ON DELETE RESTRICT)"
+  USAHA ||--o{ JAWABAN_SJH : "R5 - Aturan 4 (1:N, ON DELETE CASCADE)"
+  PERTANYAAN_SJH ||--o{ JAWABAN_SJH : "R6 - Aturan 4 (1:N, ON DELETE RESTRICT)"
+  USAHA ||--o{ LAPORAN_SJH : "R7 - Aturan 4 (1:N, ON DELETE CASCADE)"
+  BAHAN_BAKU ||--o{ LOT_PENERIMAAN : "R8 - Aturan 5 (M:N bahan-pemasok, FK komposit id_bahan+id_usaha)"
+  PEMASOK ||--o{ LOT_PENERIMAAN : "R9 - Aturan 5 (M:N bahan-pemasok, ON DELETE RESTRICT)"
+  USAHA ||--o{ LOT_PENERIMAAN : "R10 - Aturan 4 (1:N)"
+
+  ADMIN {
+    int id_admin PK
+    string nama_admin
+    string email UK "uq_admin_email"
+    string kata_sandi "disimpan sebagai hash"
+  }
+
+  USAHA {
+    int id_usaha PK
+    string nama_usaha
+    string nama_pemilik
+    string email UK "uq_usaha_email"
+    string kata_sandi "disimpan sebagai hash"
+  }
+
+  KRITERIA_SJH {
+    int id_kriteria PK
+    string nama_kriteria UK "uq_kriteria_nama"
+  }
+
+  PERTANYAAN_SJH {
+    int id_pertanyaan PK
+    int id_kriteria FK "fk_pertanyaan_kriteria, ON UPDATE CASCADE ON DELETE RESTRICT"
+    int nomor_urut "UNIQUE (id_kriteria, nomor_urut)"
+    string teks_pertanyaan
+  }
+
+  PEMASOK {
+    int id_pemasok PK
+    int id_usaha FK "fk_pemasok_usaha, ON UPDATE CASCADE ON DELETE RESTRICT"
+    string nama_pemasok
+    string alamat
+    string kota
+    string telepon
+    string email
+    string catatan_sertifikasi_halal
+    string status "CHECK: aktif / nonaktif, default aktif"
+  }
+
+  BAHAN_BAKU {
+    int id_bahan PK
+    int id_usaha FK "fk_bahan_usaha, ON UPDATE CASCADE ON DELETE RESTRICT"
+    int id_pemasok FK "fk_bahan_pemasok komposit (id_pemasok, id_usaha)"
+    string nama_bahan
+    string kategori
+    string asal_negara_produsen
+    string no_sertifikat_halal
+    string lembaga_penerbit
+    date masa_berlaku
+    string foto_bahan
+    string dokumen_sertifikat
+    string catatan
+  }
+
+  LOT_PENERIMAAN {
+    int id_lot PK
+    int id_usaha FK "fk_lot_usaha, ON UPDATE CASCADE ON DELETE CASCADE"
+    int id_bahan FK "fk_lot_bahan komposit (id_bahan, id_usaha), ON DELETE CASCADE"
+    int id_pemasok FK "fk_lot_pemasok komposit (id_pemasok, id_usaha), ON DELETE RESTRICT"
+    string no_lot "UNIQUE (id_bahan, no_lot)"
+    date tanggal_penerimaan
+    decimal jumlah "CHECK: jumlah > 0"
+    string satuan
+    string no_surat_jalan
+    string catatan
+    datetime dibuat_pada "DEFAULT CURRENT_TIMESTAMP"
+  }
+
+  JAWABAN_SJH {
+    int id_jawaban PK
+    int id_usaha FK "fk_jawaban_usaha, ON UPDATE CASCADE ON DELETE CASCADE"
+    int id_pertanyaan FK "fk_jawaban_pertanyaan, ON UPDATE CASCADE ON DELETE RESTRICT"
+    string jawaban "CHECK: Ya / Sebagian / Tidak; UNIQUE (id_usaha, id_pertanyaan)"
+    string catatan_bukti
+    date tanggal_isi "DEFAULT CURRENT_DATE"
+  }
+
+  LAPORAN_SJH {
+    int id_laporan PK
+    int id_usaha FK "fk_laporan_usaha, ON UPDATE CASCADE ON DELETE CASCADE"
+    date tanggal_laporan "DEFAULT CURRENT_DATE"
+    boolean sertakan_identitas "DEFAULT TRUE"
+    boolean sertakan_skor "DEFAULT TRUE"
+    boolean sertakan_rekomendasi "DEFAULT TRUE"
+    boolean sertakan_daftar_bahan "DEFAULT FALSE"
+    string rekomendasi_perbaikan
+    string file_pdf
+  }

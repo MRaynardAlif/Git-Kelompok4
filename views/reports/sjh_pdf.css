@@ -1,0 +1,183 @@
+@page {
+    margin: 22mm 16mm 20mm 16mm;
+}
+
+body {
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 10px;
+    color: #1f2937;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+}
+
+.layout-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.logo-box {
+    width: 56px;
+    height: 50px;
+    border: 1px dashed #9ca3af;
+    background-color: #e5e7eb;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 9px;
+    color: #4b5563;
+}
+
+.brand-name {
+    color: #1E6B4B;
+    font-size: 14px;
+    font-weight: bold;
+    padding-left: 10px;
+    vertical-align: middle;
+}
+
+.doc-meta {
+    text-align: right;
+    vertical-align: top;
+    font-size: 8.5px;
+    color: #6b7280;
+    line-height: 1.35;
+}
+
+.doc-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #111827;
+    margin: 14px 0 10px 0;
+}
+
+.section-title {
+    font-size: 10.5px;
+    font-weight: bold;
+    color: #1E6B4B;
+    border-bottom: 1.5px solid #1E6B4B;
+    padding-bottom: 3px;
+    margin: 14px 0 8px 0;
+}
+
+.section-note {
+    font-weight: normal;
+    font-size: 8.5px;
+    color: #6b7280;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-table th,
+.info-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 9.5px;
+}
+
+.info-table th {
+    background-color: #f3f4f2;
+    color: #374151;
+    font-weight: bold;
+    width: 34%;
+}
+
+.summary-pct {
+    font-size: 22px;
+    font-weight: bold;
+    color: #111827;
+    padding-right: 12px;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.bar-track {
+    width: 100%;
+    height: 7px;
+    background-color: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 7px;
+    background-color: #1E6B4B;
+}
+
+.summary-caption {
+    font-size: 8.5px;
+    color: #4b5563;
+    margin-top: 4px;
+}
+
+.crit-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.crit-table td {
+    padding: 3.5px 2px;
+    vertical-align: middle;
+    font-size: 9.5px;
+}
+
+.page-break {
+    page-break-before: always;
+}
+
+.rec-card {
+    background-color: #e9eae7;
+    border: 1px dashed #9ca3af;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 9px;
+    color: #374151;
+}
+
+.mat-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mat-table th,
+.mat-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: top;
+    font-size: 9px;
+}
+
+.mat-table th {
+    background-color: #f3f4f2;
+    color: #374151;
+    font-weight: bold;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: 8px;
+}
+
+.pdf-footer {
+    position: fixed;
+    bottom: -12mm;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 4px;
+    font-size: 8px;
+    color: #6b7280;
+}
+
+.page-num:before {
+    content: counter(page);
+}
+
+.page-total:before {
+    content: counter(pages);
+}
