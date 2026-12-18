@@ -130,19 +130,7 @@ Setelah selesai, verifikasi di phpMyAdmin: database `halalchain` harus berisi 9 
 
 ## 7. Jalankan aplikasi
 
-**Cara A — via Apache (disarankan):**
-
-Buka di peramban:
-
-```text
-XAMPP:   http://localhost/Git-Kelompok4/public/
-Laragon: http://localhost/Git-Kelompok4/public/
-```
-
-File `public/.htaccess` otomatis mengarahkan semua URL ke front controller.
-(Laragon juga bisa membuat virtual host otomatis, misalnya `http://git-kelompok4.test` — fitur **Virtual Hosts** di menu klik kanan Laragon. Jika aktif, akses langsung domain tersebut tanpa `/public`.)
-
-**Cara B — via PHP built-in server (tanpa Apache):**
+**Cara utama — PHP built-in server (tanpa konfigurasi, sama untuk semua):**
 
 ```bash
 cd public
@@ -154,7 +142,9 @@ C:\xampp\php\php.exe -S localhost:8099
 C:\laragon\bin\php\php-8.2.14\php.exe -S localhost:8099
 ```
 
-Lalu buka `http://localhost:8099`. Jangan menambahkan nama file router setelah port — biarkan PHP menyajikan `index.php` dan aset statis secara langsung.
+Lalu buka `http://localhost:8099` di peramban. Jangan menambahkan nama file router setelah port — biarkan PHP menyajikan `index.php` dan aset statis secara langsung.
+
+> MySQL tetap harus menyala (langkah 5); server PHP ini hanya menggantikan Apache.
 
 ## 8. Akun demo
 
@@ -195,6 +185,7 @@ vendor/          Dependensi Composer (tidak di-commit)
 | `Connection refused` / MySQL gagal start | MySQL belum Start, port 3306 dipakai aplikasi lain | **XAMPP:** Start MySQL di Control Panel, cek log. **Laragon:** Start All; pastikan tidak ada MySQL lain (mis. XAMPP) yang jalan bersamaan |
 | `'mysql.exe' is not recognized` | Path MySQL salah / nomor versi folder berbeda | Cek nama folder sesungguhnya: `dir C:\laragon\bin\mysql\` atau `dir C:\xampp\mysql\bin\` |
 | Halaman login muncul tapi CSS/JS tidak termuat saat pakai `php -S` | Server dijalankan dengan router script yang menelan aset statis | Jalankan `php -S localhost:8099` tanpa nama file router (langkah 7 Cara B) |
+| `http://localhost/Git-Kelompok4/public/` menghasilkan 404 | Aplikasi hanya berjalan di root host; prefix subfolder tidak dikenali router | Jalankan PHP built-in server dari folder `public/` lalu buka `http://localhost:8099` (langkah 7) |
 | `403 Permission denied` saat `git push` | Akun GitHub Anda belum ditambahkan sebagai collaborator | Minta pemilik repo (MRaynardAlif) menambahkan akun Anda via Settings → Collaborators |
 | Gagal unggah foto/sertifikat | Folder `public/uploads/` tidak dapat ditulis | Beri izin tulis pada folder tersebut |
 | Login selalu gagal dengan akun demo | Data contoh belum diimpor, atau password salah ketik | Ulangi langkah 6; salin password persis dari tabel di atas (case-sensitive) |
